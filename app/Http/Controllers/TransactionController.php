@@ -1,0 +1,70 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Transaction;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
+
+class TransactionController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $household = $request->user()->household;
+        $type = $request->query('type');
+
+        abort_if($type !== null && ! in_array($type, ['expense', 'saving'], true), 404);
+
+        return view('transactions.index', [
+            'transactions' => $household->transactions()
+                ->with(['category', 'user', 'savingsGoal'])
+                ->when($type, fn ($query) => $query->where('type', $type))
+                ->latest('occurred_on')
+                ->latest('id')
+                ->paginate(15)
+                ->withQueryString(),
+            'categories' => $household->categories()->orderBy('type')->orderBy('name')->get(),
+            'goals' => $household->savingsGoals()->orderBy('name')->get(),
+            'type' => $type ?? 'expense',
+        ]);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $household = $request->user()->household;
+        $validated = $request->validate([
+            'type' => ['required', Rule::in(['expense', 'saving'])],
+            'category_id' => [
+                'required',
+                Rule::exists('categories', 'id')->where('household_id', $household->id)->where('type', $request->input('type')),
+            ],
+            'savings_goal_id' => [
+                'nullable',
+                Rule::exists('savings_goals', 'id')->where('household_id', $household->id),
+            ],
+            'amount' => ['required', 'integer', 'min:1', 'max:999999999999999'],
+            'description' => ['nullable', 'string', 'max:200'],
+            'occurred_on' => ['required', 'date', 'before_or_equal:today'],
+        ]);
+
+        $household->transactions()->create([
+            ...$validated,
+            'user_id' => $request->user()->id,
+        ]);
+
+        return redirect()->route('transactions.index', ['type' => $validated['type']])
+            ->with('status', ucfirst($validated['type']).' recorded.');
+    }
+
+    public function destroy(Request $request, Transaction $transaction): RedirectResponse
+    {
+        abort_unless($transaction->household_id === $request->user()->household_id, 404);
+
+        $type = $transaction->type;
+        $transaction->delete();
+
+        return redirect()->route('transactions.index', ['type' => $type])->with('status', 'Record deleted.');
+    }
+}
