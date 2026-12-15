@@ -10,15 +10,18 @@ class DashboardController extends Controller
     public function __invoke(Request $request): View
     {
         $household = $request->user()->household;
-        $month = now();
+        $month = now()->startOfMonth();
         $monthlyTransactions = $household->transactions()
-            ->whereMonth('occurred_on', $month->month)
-            ->whereYear('occurred_on', $month->year);
+            ->whereBetween('occurred_on', [$month->toDateString(), $month->copy()->endOfMonth()->toDateString()])
+            ->selectRaw('type, SUM(amount) as total')
+            ->groupBy('type')
+            ->pluck('total', 'type');
 
         return view('dashboard', [
             'household' => $household,
-            'monthlyExpenses' => (clone $monthlyTransactions)->where('type', 'expense')->sum('amount'),
-            'monthlySavings' => (clone $monthlyTransactions)->where('type', 'saving')->sum('amount'),
+            'monthlyIncome' => $monthlyTransactions['income'] ?? 0,
+            'monthlyExpenses' => $monthlyTransactions['expense'] ?? 0,
+            'monthlySavings' => $monthlyTransactions['saving'] ?? 0,
             'allTimeSavings' => $household->transactions()->where('type', 'saving')->sum('amount'),
             'recentTransactions' => $household->transactions()
                 ->with(['category', 'user', 'savingsGoal'])

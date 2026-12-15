@@ -20,7 +20,7 @@ class CategoryController extends Controller
     {
         $household = $request->user()->household;
         $validated = $request->validate([
-            'type' => ['required', Rule::in(['expense', 'saving'])],
+            'type' => ['required', Rule::in(['income', 'expense', 'saving'])],
             'name' => [
                 'required',
                 'string',

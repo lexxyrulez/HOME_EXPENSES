@@ -13,6 +13,11 @@
 </div>
 
 <section class="stats-grid" aria-label="This month's totals">
+    <article class="stat-card stat-income">
+        <span class="stat-icon">+</span>
+        <p class="stat-label">Income this month</p>
+        <p class="stat-value">{{ number_format($monthlyIncome) }} <small>TSh</small></p>
+    </article>
     <article class="stat-card stat-expense">
         <span class="stat-icon">↘</span>
         <p class="stat-label">Expenses this month</p>
@@ -25,8 +30,9 @@
     </article>
     <article class="stat-card stat-total">
         <span class="stat-icon">◎</span>
-        <p class="stat-label">Total savings recorded</p>
-        <p class="stat-value">{{ number_format((float) $allTimeSavings) }} <small>TSh</small></p>
+        <p class="stat-label">Remaining this month</p>
+        <p class="stat-value">{{ number_format($monthlyIncome - $monthlyExpenses - $monthlySavings) }} <small>TSh</small></p>
+        <small class="muted">Income minus expenses and savings</small>
     </article>
 </section>
 
@@ -37,17 +43,17 @@
             <a class="text-link" href="{{ route('transactions.index') }}">View all →</a>
         </div>
         @if ($recentTransactions->isEmpty())
-            <div class="empty-state"><span class="empty-icon">✦</span><h3>Your story starts here</h3><p>Add your first expense or savings entry to see your household activity.</p><a class="text-link" href="{{ route('transactions.index') }}">Add your first record →</a></div>
+            <div class="empty-state"><span class="empty-icon">✦</span><h3>Your story starts here</h3><p>Add your first income, expense or savings entry to see your household activity.</p><a class="text-link" href="{{ route('transactions.index') }}">Add your first record →</a></div>
         @else
             <div class="record-list">
                 @foreach ($recentTransactions as $transaction)
                     <div class="record-row">
-                        <span class="record-icon {{ $transaction->type === 'saving' ? 'positive' : 'negative' }}">{{ $transaction->type === 'saving' ? '↗' : '↘' }}</span>
+                        <span class="record-icon {{ $transaction->type !== 'expense' ? 'positive' : 'negative' }}">{{ $transaction->type !== 'expense' ? '↗' : '↘' }}</span>
                         <div class="record-info">
                             <strong>{{ $transaction->description ?: $transaction->category->name }}</strong>
-                            <span>{{ $transaction->category->name }} · {{ $transaction->user->name }} · {{ $transaction->occurred_on->format('M j') }}</span>
+                            <span>{{ $transaction->type === 'saving' ? 'Savings' : ucfirst($transaction->type) }} · {{ $transaction->category->name }} · {{ $transaction->user->name }} · {{ $transaction->occurred_on->format('M j') }}</span>
                         </div>
-                        <strong class="record-amount {{ $transaction->type === 'saving' ? 'amount-positive' : '' }}">{{ $transaction->type === 'saving' ? '+' : '−' }}{{ number_format((float) $transaction->amount) }} TSh</strong>
+                        <strong class="record-amount {{ $transaction->type !== 'expense' ? 'amount-positive' : '' }}">{{ $transaction->type === 'income' ? '+' : '−' }}{{ number_format((float) $transaction->amount) }} TSh</strong>
                     </div>
                 @endforeach
             </div>
@@ -60,6 +66,7 @@
                 <div><p class="eyebrow">WORKING TOWARDS</p><h2>Savings goals</h2></div>
                 <a class="text-link" href="{{ route('savings-goals.index') }}">All goals →</a>
             </div>
+            <p class="muted small">Total savings recorded · {{ number_format($allTimeSavings) }} TSh</p>
             @forelse ($goals as $goal)
                 @php($saved = (float) ($goal->savings_sum_amount ?? 0))
                 @php($progress = min(100, $goal->target_amount > 0 ? ($saved / $goal->target_amount) * 100 : 0))

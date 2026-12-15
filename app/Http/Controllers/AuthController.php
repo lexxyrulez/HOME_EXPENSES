@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
 use App\Models\Household;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -70,6 +69,9 @@ class AuthController extends Controller
                 ]);
 
                 foreach ([
+                    ['Salary', 'income'],
+                    ['Business', 'income'],
+                    ['Other income', 'income'],
                     ['Food & groceries', 'expense'],
                     ['Housing', 'expense'],
                     ['Utilities', 'expense'],

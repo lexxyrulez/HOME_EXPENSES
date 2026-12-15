@@ -15,7 +15,7 @@ class TransactionController extends Controller
         $household = $request->user()->household;
         $type = $request->query('type');
 
-        abort_if($type !== null && ! in_array($type, ['expense', 'saving'], true), 404);
+        abort_if($type !== null && ! in_array($type, ['income', 'expense', 'saving'], true), 404);
 
         return view('transactions.index', [
             'transactions' => $household->transactions()
@@ -27,6 +27,7 @@ class TransactionController extends Controller
                 ->withQueryString(),
             'categories' => $household->categories()->orderBy('type')->orderBy('name')->get(),
             'goals' => $household->savingsGoals()->orderBy('name')->get(),
+            'filter' => $type,
             'type' => $type ?? 'expense',
         ]);
     }
@@ -35,12 +36,13 @@ class TransactionController extends Controller
     {
         $household = $request->user()->household;
         $validated = $request->validate([
-            'type' => ['required', Rule::in(['expense', 'saving'])],
+            'type' => ['required', Rule::in(['income', 'expense', 'saving'])],
             'category_id' => [
                 'required',
                 Rule::exists('categories', 'id')->where('household_id', $household->id)->where('type', $request->input('type')),
             ],
             'savings_goal_id' => [
+                'prohibited_unless:type,saving',
                 'nullable',
                 Rule::exists('savings_goals', 'id')->where('household_id', $household->id),
             ],
