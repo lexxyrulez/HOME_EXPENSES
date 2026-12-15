@@ -13,7 +13,13 @@
             <h2>{{ $heading }}</h2>
             <ul class="category-list">
                 @forelse ($categories->where('type', $type) as $category)
-                    <li><span class="category-dot {{ $type }}-dot"></span>{{ $category->name }}</li>
+                    <li><span class="category-dot {{ $type }}-dot"></span><span class="category-name">{{ $category->name }}</span>
+                        <a class="icon-button" href="{{ route('categories.edit', $category) }}" aria-label="Edit {{ $category->name }}" title="Edit">✎</a>
+                        <form method="post" action="{{ route('categories.destroy', $category) }}" onsubmit="return confirm('Delete this category?')">
+                            @csrf @method('delete')
+                            <button class="icon-button" type="submit" aria-label="Delete {{ $category->name }}" title="Delete">×</button>
+                        </form>
+                    </li>
                 @empty
                     <li class="muted">No categories yet.</li>
                 @endforelse

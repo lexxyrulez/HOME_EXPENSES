@@ -99,7 +99,10 @@ h3{font-size:16px;margin-bottom:6px}
 .filter-links a.active{background:#fff;color:var(--green-dark)}
 .record-end{display:flex;align-items:center;gap:7px}
 .icon-button{width:27px;height:27px;border:0;border-radius:6px;background:transparent;color:#9aa39e;font-size:20px;cursor:pointer}
-.icon-button:hover{background:#fbefed;color:#b95c4e}
+.icon-button{display:inline-grid;place-items:center;flex:0 0 auto;padding:0}
+a.icon-button{font-size:15px}
+a.icon-button:hover{background:var(--green-light);color:var(--green)}
+button.icon-button:hover{background:#fbefed;color:#b95c4e}
 .pagination{padding-top:18px}
 .pagination nav{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#74817b}
 .pagination nav>div:first-child{display:none}
@@ -108,6 +111,11 @@ h3{font-size:16px;margin-bottom:6px}
 .two-column-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .category-list{list-style:none;padding:0;margin:20px 0;display:grid;gap:11px}
 .category-list li{font-size:13px;display:flex;align-items:center;gap:9px}
+.category-list form,.record-end form,.goal-actions form{margin:0}
+.category-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.goal-actions{display:flex;justify-content:flex-end;gap:4px;margin-top:6px}
+.edit-panel{max-width:540px}
+.edit-panel .button-quiet{min-height:46px}
 .category-dot{width:8px;height:8px;border-radius:50%;background:#df907f}
 .category-dot.saving-dot{background:#58a880}
 .inline-form{display:flex;gap:8px;border-top:1px solid #eff1ef;padding-top:15px}

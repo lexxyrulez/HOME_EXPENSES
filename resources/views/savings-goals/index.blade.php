@@ -28,6 +28,13 @@
                 <div class="goal-foot"><span>{{ number_format($saved) }} TSh saved</span><span>Target {{ number_format((float) $goal->target_amount) }} TSh</span></div>
                 @if ($goal->target_date)<p class="goal-date">Target date: {{ $goal->target_date->format('M j, Y') }}</p>@endif
                 @if ($saved >= $goal->target_amount)<span class="badge">Goal reached</span>@endif
+                <div class="goal-actions">
+                    <a class="icon-button" href="{{ route('savings-goals.edit', $goal) }}" aria-label="Edit {{ $goal->name }}" title="Edit">✎</a>
+                    <form method="post" action="{{ route('savings-goals.destroy', $goal) }}" onsubmit="return confirm('Delete this goal? Its savings records will be kept.')">
+                        @csrf @method('delete')
+                        <button class="icon-button" type="submit" aria-label="Delete {{ $goal->name }}" title="Delete">×</button>
+                    </form>
+                </div>
             </article>
         @empty
             <div class="empty-state"><span class="empty-icon">◎</span><h3>Nothing planned yet</h3><p>Create your first goal, then link savings entries to it.</p></div>

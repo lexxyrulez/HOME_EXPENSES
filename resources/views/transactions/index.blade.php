@@ -64,6 +64,7 @@
                         </div>
                         <div class="record-end">
                             <strong class="record-amount {{ $transaction->type !== 'expense' ? 'amount-positive' : '' }}">{{ $transaction->type === 'income' ? '+' : '−' }}{{ number_format((float) $transaction->amount) }} TSh</strong>
+                            <a class="icon-button" href="{{ route('transactions.edit', $transaction) }}" aria-label="Edit record" title="Edit">✎</a>
                             <form method="post" action="{{ route('transactions.destroy', $transaction) }}" onsubmit="return confirm('Delete this record?')">
                                 @csrf @method('delete')
                                 <button class="icon-button" type="submit" aria-label="Delete record">×</button>
