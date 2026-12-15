@@ -36,6 +36,32 @@
     </article>
 </section>
 
+@php($people = collect($memberTotals)->where('isFamily', false))
+@php($topIncome = $people->count() > 1 ? $people->max('income') : 0)
+@php($topSpending = $people->count() > 1 ? $people->max('expense') : 0)
+<section class="panel member-panel">
+    <div class="section-heading">
+        <div><p class="eyebrow">WHO BRINGS IN, WHO SPENDS</p><h2>By person</h2></div>
+        <div class="filter-links"><a class="{{ $period === 'month' ? 'active' : '' }}" href="{{ route('dashboard') }}">This month</a><a class="{{ $period === 'all' ? 'active' : '' }}" href="{{ route('dashboard', ['period' => 'all']) }}">All time</a></div>
+    </div>
+    <div class="table-scroll">
+        <table class="member-table">
+            <thead><tr><th scope="col">Person</th><th scope="col">Income</th><th scope="col">Spending</th><th scope="col">Savings</th></tr></thead>
+            <tbody>
+                @foreach ($memberTotals as $row)
+                    <tr>
+                        <th scope="row">{{ $row['name'] }}</th>
+                        <td>{{ number_format($row['income']) }}@if (! $row['isFamily'] && $topIncome > 0 && $row['income'] === $topIncome)<span class="badge">Top contributor</span>@endif</td>
+                        <td>{{ number_format($row['expense']) }}@if (! $row['isFamily'] && $topSpending > 0 && $row['expense'] === $topSpending)<span class="badge badge-spend">Top spender</span>@endif</td>
+                        <td>{{ number_format($row['saving']) }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+    <p class="muted small">Amounts in TSh. Each person's spending is what was for them alone; shared costs are in the family row.</p>
+</section>
+
 <section class="content-grid">
     <article class="panel">
         <div class="section-heading">
@@ -51,7 +77,7 @@
                         <span class="record-icon {{ $transaction->type !== 'expense' ? 'positive' : 'negative' }}">{{ $transaction->type !== 'expense' ? '↗' : '↘' }}</span>
                         <div class="record-info">
                             <strong>{{ $transaction->description ?: $transaction->category->name }}</strong>
-                            <span>{{ $transaction->type === 'saving' ? 'Savings' : ucfirst($transaction->type) }} · {{ $transaction->category->name }} · {{ $transaction->user->name }} · {{ $transaction->occurred_on->format('M j') }}</span>
+                            <span>{{ $transaction->type === 'saving' ? 'Savings' : ucfirst($transaction->type) }} · {{ $transaction->category->name }} · {{ $transaction->member->name ?? 'Family' }} · {{ $transaction->occurred_on->format('M j') }}</span>
                         </div>
                         <strong class="record-amount {{ $transaction->type !== 'expense' ? 'amount-positive' : '' }}">{{ $transaction->type === 'income' ? '+' : '−' }}{{ number_format((float) $transaction->amount) }} TSh</strong>
                     </div>

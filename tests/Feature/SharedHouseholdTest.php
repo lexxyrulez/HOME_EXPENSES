@@ -29,6 +29,7 @@ class SharedHouseholdTest extends TestCase
         foreach (['income' => 100000, 'expense' => 25000, 'saving' => 50000] as $type => $amount) {
             $this->post('/transactions', [
                 'type' => $type,
+                'member_id' => $type === 'income' ? auth()->id() : null,
                 'amount' => $amount,
                 'category_id' => $home->categories()->where('type', $type)->firstOrFail()->id,
                 'occurred_on' => today()->toDateString(),
@@ -37,6 +38,7 @@ class SharedHouseholdTest extends TestCase
 
         $income = [
             'type' => 'income',
+            'member_id' => auth()->id(),
             'amount' => 1000,
             'category_id' => $home->categories()->where('name', 'Salary')->firstOrFail()->id,
             'occurred_on' => today()->startOfMonth()->subDay()->toDateString(),

@@ -20,7 +20,7 @@ class TransactionController extends Controller
 
         return view('transactions.index', [
             'transactions' => $household->transactions()
-                ->with(['category', 'user', 'savingsGoal'])
+                ->with(['category', 'user', 'member', 'savingsGoal'])
                 ->when($type, fn ($query) => $query->where('type', $type))
                 ->latest('occurred_on')
                 ->latest('id')
@@ -28,6 +28,7 @@ class TransactionController extends Controller
                 ->withQueryString(),
             'categories' => $household->categories()->orderBy('type')->orderBy('name')->get(),
             'goals' => $household->savingsGoals()->orderBy('name')->get(),
+            'members' => $household->users()->orderBy('name')->get(['id', 'name']),
             'filter' => $type,
             'type' => $type ?? 'expense',
         ]);
@@ -57,6 +58,7 @@ class TransactionController extends Controller
 
         return view('transactions.edit', [
             'transaction' => $transaction,
+            'members' => $household->users()->orderBy('name')->get(['id', 'name']),
             'categories' => $household->categories()->where('type', $type)->orderBy('name')->get(),
             'goals' => $household->savingsGoals()->orderBy('name')->get(),
             'type' => $type,
@@ -72,6 +74,7 @@ class TransactionController extends Controller
 
         $transaction->update([
             ...$validated,
+            'member_id' => $validated['member_id'] ?? null,
             'savings_goal_id' => $validated['savings_goal_id'] ?? null,
         ]);
 
@@ -99,6 +102,11 @@ class TransactionController extends Controller
                 'required',
                 Rule::exists('categories', 'id')->where('household_id', $household->id)->where('type', $request->input('type')),
             ],
+            'member_id' => [
+                'required_if:type,income',
+                'nullable',
+                Rule::exists('users', 'id')->where('household_id', $household->id),
+            ],
             'savings_goal_id' => [
                 'prohibited_unless:type,saving',
                 'nullable',
@@ -107,6 +115,9 @@ class TransactionController extends Controller
             'amount' => ['required', 'integer', 'min:1', 'max:999999999999999'],
             'description' => ['nullable', 'string', 'max:200'],
             'occurred_on' => ['required', 'date', 'before_or_equal:today'],
+        ], [
+            'member_id.required_if' => 'Choose who earned this income.',
+            'member_id.exists' => 'Choose someone from your household.',
         ]);
     }
 }

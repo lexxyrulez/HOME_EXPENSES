@@ -27,6 +27,7 @@
                 @endforeach
             </select>
         </label>
+        @include('transactions.member-select', ['selected' => $transaction->member_id ?? ($type === 'income' ? $transaction->user_id : null)])
         @if ($type === 'saving' && $goals->isNotEmpty())
             <label>Savings goal <span class="field-hint">Optional</span>
                 <select name="savings_goal_id">

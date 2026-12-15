@@ -30,6 +30,7 @@
                     @endforeach
                 </select>
             </label>
+            @include('transactions.member-select', ['selected' => $type === 'income' ? auth()->id() : null])
             @if ($type === 'saving' && $goals->isNotEmpty())
                 <label>Savings goal <span class="field-hint">Optional</span>
                     <select name="savings_goal_id">
@@ -60,7 +61,7 @@
                         <span class="record-icon {{ $transaction->type !== 'expense' ? 'positive' : 'negative' }}">{{ $transaction->type !== 'expense' ? '↗' : '↘' }}</span>
                         <div class="record-info">
                             <strong>{{ $transaction->description ?: $transaction->category->name }}</strong>
-                            <span>{{ $transaction->type === 'saving' ? 'Savings' : ucfirst($transaction->type) }} · {{ $transaction->category->name }}@if ($transaction->savingsGoal) · {{ $transaction->savingsGoal->name }}@endif · {{ $transaction->user->name }} · {{ $transaction->occurred_on->format('M j, Y') }}</span>
+                            <span>{{ $transaction->type === 'saving' ? 'Savings' : ucfirst($transaction->type) }} · {{ $transaction->category->name }}@if ($transaction->savingsGoal) · {{ $transaction->savingsGoal->name }}@endif · {{ $transaction->member->name ?? 'Family' }} · {{ $transaction->occurred_on->format('M j, Y') }}@if ($transaction->user_id !== $transaction->member_id) · added by {{ $transaction->user->name }}@endif</span>
                         </div>
                         <div class="record-end">
                             <strong class="record-amount {{ $transaction->type !== 'expense' ? 'amount-positive' : '' }}">{{ $transaction->type === 'income' ? '+' : '−' }}{{ number_format((float) $transaction->amount) }} TSh</strong>

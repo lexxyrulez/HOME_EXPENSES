@@ -114,6 +114,14 @@ button.icon-button:hover{background:#fbefed;color:#b95c4e}
 .category-list form,.record-end form,.goal-actions form{margin:0}
 .category-name{flex:1;min-width:0;overflow-wrap:anywhere}
 .goal-actions{display:flex;justify-content:flex-end;gap:4px;margin-top:6px}
+.member-panel{margin-bottom:18px}
+.table-scroll{overflow-x:auto;margin-bottom:12px}
+.member-table{width:100%;border-collapse:collapse;font-size:13px}
+.member-table th,.member-table td{padding:11px 10px;text-align:right;vertical-align:top;border-top:1px solid #eff1ef;white-space:nowrap}
+.member-table th:first-child{text-align:left;padding-left:0}
+.member-table thead th{border-top:0;font-size:11px;color:var(--muted)}
+.member-table .badge{display:table;margin:5px 0 0 auto}
+.badge-spend{background:#fbefed;color:#b95c4e}
 .edit-panel{max-width:540px}
 .edit-panel .button-quiet{min-height:46px}
 .category-dot{width:8px;height:8px;border-radius:50%;background:#df907f}
