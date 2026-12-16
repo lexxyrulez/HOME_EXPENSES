@@ -1,8 +1,10 @@
-const CACHE_NAME = 'home-ledger-static-v4';
+const CACHE_NAME = 'home-ledger-static-v5';
 const STATIC_ASSETS = ['/app.css', '/app.js', '/icon.svg', '/manifest.webmanifest', '/offline.html'];
 
 self.addEventListener('install', (event) => {
-    event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS)));
+    event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(
+        STATIC_ASSETS.map((asset) => new Request(asset, { cache: 'reload' })),
+    )));
     self.skipWaiting();
 });
 

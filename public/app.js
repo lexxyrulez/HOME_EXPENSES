@@ -8,11 +8,24 @@ if ('serviceWorker' in navigator) {
 
 let installPrompt;
 const installButton = document.querySelector('.install-button');
+const installPanel = document.querySelector('[data-install-panel]');
+const iosInstallHelp = document.querySelector('[data-ios-install-help]');
+
+// iPads can identify themselves as Macs, so touch support tells them apart.
+const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isInstalled = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+if (isIos && !isInstalled && installPanel && iosInstallHelp) {
+    installPanel.hidden = false;
+    iosInstallHelp.hidden = false;
+}
 
 window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     installPrompt = event;
     if (installButton) installButton.hidden = false;
+    if (installPanel) installPanel.hidden = false;
 });
 
 installButton?.addEventListener('click', async () => {
@@ -21,6 +34,7 @@ installButton?.addEventListener('click', async () => {
     await installPrompt.userChoice;
     installPrompt = null;
     installButton.hidden = true;
+    if (installPanel) installPanel.hidden = true;
 });
 
 document.querySelectorAll('[data-copy]').forEach((button) => {
