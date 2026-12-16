@@ -141,6 +141,7 @@ button.icon-button:hover{background:#fbefed;color:#b95c4e}
 .auth-switch{text-align:center;font-size:12px;color:#75817d;margin:20px 0 0}
 .auth-switch a{color:var(--green);font-weight:700}
 .install-panel{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+.install-button+.install-help:not([hidden]){margin-top:12px}
 .install-help{text-align:center;font-size:13px;line-height:1.6;color:var(--muted);margin:0}
 .check-row{display:flex!important;align-items:center;gap:8px!important;font-weight:500!important}
 .check-row input{width:auto}

@@ -10,31 +10,42 @@ let installPrompt;
 const installButton = document.querySelector('.install-button');
 const installPanel = document.querySelector('[data-install-panel]');
 const iosInstallHelp = document.querySelector('[data-ios-install-help]');
+const browserInstallHelp = document.querySelector('[data-browser-install-help]');
 
 // iPads can identify themselves as Macs, so touch support tells them apart.
 const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent)
     || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const isInstalled = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
-if (isIos && !isInstalled && installPanel && iosInstallHelp) {
+if (installPanel && !isInstalled) {
     installPanel.hidden = false;
-    iosInstallHelp.hidden = false;
+    installButton.hidden = isIos;
+    iosInstallHelp.hidden = !isIos;
 }
 
 window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     installPrompt = event;
     if (installButton) installButton.hidden = false;
-    if (installPanel) installPanel.hidden = false;
+    if (browserInstallHelp) browserInstallHelp.hidden = true;
+});
+
+window.addEventListener('appinstalled', () => {
+    installPrompt = null;
+    if (installButton) installButton.hidden = true;
+    if (installPanel) installPanel.hidden = true;
 });
 
 installButton?.addEventListener('click', async () => {
-    if (!installPrompt) return;
-    installPrompt.prompt();
-    await installPrompt.userChoice;
+    if (!installPrompt) {
+        if (browserInstallHelp) browserInstallHelp.hidden = false;
+        return;
+    }
+    const prompt = installPrompt;
     installPrompt = null;
-    installButton.hidden = true;
-    if (installPanel) installPanel.hidden = true;
+    prompt.prompt();
+    await prompt.userChoice;
+    if (!installPanel) installButton.hidden = true;
 });
 
 document.querySelectorAll('[data-copy]').forEach((button) => {

@@ -17,6 +17,7 @@
     <p class="auth-switch">New here? <a href="{{ route('register') }}">Create an account</a></p>
     <div class="install-panel" data-install-panel hidden>
         <button class="button button-quiet button-wide install-button" type="button" hidden>Install app</button>
+        <p class="install-help" data-browser-install-help role="status" hidden>Open your browser menu and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>. If you don’t see it, the app may already be installed, or you can open this page in Chrome or Edge.</p>
         <p class="install-help" data-ios-install-help hidden>To install on your iPhone or iPad, tap <strong>Share</strong> in your browser, then <strong>Add to Home Screen</strong>.</p>
     </div>
 </section>

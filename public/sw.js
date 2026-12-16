@@ -1,4 +1,4 @@
-const CACHE_NAME = 'home-ledger-static-v5';
+const CACHE_NAME = 'home-ledger-static-v6';
 const STATIC_ASSETS = ['/app.css', '/app.js', '/icon.svg', '/manifest.webmanifest', '/offline.html'];
 
 self.addEventListener('install', (event) => {

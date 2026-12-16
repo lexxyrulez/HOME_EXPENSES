@@ -12,7 +12,9 @@ class InstallAppTest extends TestCase
             ->assertOk()
             ->assertSee('Install app')
             ->assertSee('Add to Home Screen')
-            ->assertSee('apple-touch-icon.png');
+            ->assertSee('Open your browser menu')
+            ->assertSee('apple-touch-icon.png')
+            ->assertSee('app.js?v='.filemtime(public_path('app.js')));
     }
 
     public function test_manifest_icons_exist_at_their_declared_sizes(): void
