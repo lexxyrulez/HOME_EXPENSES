@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" @if ($seasonalTheme) class="themed" data-season="{{ $seasonalTheme['key'] }}" style="--green:{{ $seasonalTheme['main'] }};--green-dark:{{ $seasonalTheme['main'] }};--green-light:{{ $seasonalTheme['page'] }};--theme-accent:{{ $seasonalTheme['accent'] }};background:{{ $seasonalTheme['page'] }}" @endif>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#183c35">
+    <meta name="theme-color" content="{{ $seasonalTheme['main'] ?? '#183c35' }}">
     <title>@yield('title', 'Dashboard') · {{ config('app.name') }}</title>
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <link rel="icon" href="{{ asset('icon.svg') }}" type="image/svg+xml">
@@ -12,9 +12,12 @@
     <script defer src="{{ asset('app.js') }}?v={{ filemtime(public_path('app.js')) }}"></script>
 </head>
 <body>
+    @if ($seasonalTheme['snow'] ?? false)
+        <div class="snow" aria-hidden="true">@for ($flake = 0; $flake < 12; $flake++)<i></i>@endfor</div>
+    @endif
     <header class="topbar">
         <a class="brand" href="{{ route('dashboard') }}">
-            <span class="brand-mark">H</span>
+            <span class="brand-mark">H @if ($seasonalTheme)<span class="brand-decoration">@include('themes.icons.'.$seasonalTheme['logo'])</span>@endif</span>
             <span>{{ config('app.name') }}</span>
         </a>
         @auth

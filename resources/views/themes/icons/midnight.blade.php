@@ -1,0 +1,1 @@
+<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="var(--theme-accent)"/><circle cx="24" cy="24" r="15" fill="#fff"/><path d="M24 24V12M24 24l-3-8" fill="none" stroke="#14213d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="2" fill="#14213d"/></svg>

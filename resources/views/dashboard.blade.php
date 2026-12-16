@@ -3,6 +3,12 @@
 @section('title', 'Overview')
 
 @section('content')
+@if ($seasonalTheme)
+    <section class="theme-banner" aria-label="{{ $seasonalTheme['translation'] }}">
+        <div><strong lang="sw">{{ $seasonalTheme['greeting'] }}</strong><span>{{ $seasonalTheme['translation'] }}</span></div>
+        <div class="theme-icons">@foreach ($seasonalTheme['icons'] as $icon)@include('themes.icons.'.$icon)@endforeach</div>
+    </section>
+@endif
 <div class="page-heading">
     <div>
         <p class="eyebrow">{{ now()->format('F Y') }} · HOUSEHOLD OVERVIEW</p>

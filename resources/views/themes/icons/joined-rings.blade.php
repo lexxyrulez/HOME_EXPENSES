@@ -1,0 +1,1 @@
+<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="5"><circle cx="17" cy="24" r="11" stroke="#fcd116"/><circle cx="31" cy="24" r="11" stroke="#fff"/><path d="M24 15.500a11 11 0 0 1 3.500 11" stroke="#fcd116"/></g></svg>

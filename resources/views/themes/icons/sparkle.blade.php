@@ -1,0 +1,1 @@
+<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 4q3 17 18 20-15 3-18 20-3-17-18-20 15-3 18-20z" fill="var(--theme-accent)"/><path d="M39 4q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7z" fill="#fff"/></svg>
